@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div id="quiz-container" style="max-width: 800px; margin: 2rem auto;">
+    <!-- Step 1: Topic Input -->
+    <div id="setup-view" class="card">
+        <h2 style="margin-bottom: 1.5rem; text-align: center;">Start New Quiz</h2>
+        <p style="color: var(--text-muted); text-align: center; margin-bottom: 2rem;">
+            Enter a topic and we'll generate 30 MCQs specifically for you using Gemini AI.
+        </p>
+        <div class="form-group">
+            <label for="topic">Topic (e.g., Python Programming, History of India, Quantum Physics)</label>
+            <input type="text" id="topic-input" placeholder="Enter topic here..." required>
+        </div>
+        <button id="start-btn" class="btn-submit">Generate Quiz</button>
+    </div>
+
+    <!-- Step 2: Loading State -->
+    <div id="loading-view" class="card" style="display: none; text-align: center;">
+        <div class="loader"></div>
+        <h3 style="margin-top: 2rem;">Generating 30 Questions...</h3>
+        <p style="color: var(--text-muted); margin-top: 1rem;">This may take a few seconds as Gemini AI crafts the
+            questions.</p>
+    </div>
+
+    <!-- Step 3: Quiz Run -->
+    <div id="quiz-view" style="display: none;">
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <span id="question-count" style="color: var(--text-muted); font-weight: 600;">Question 1 of 30</span>
+                <div id="timer" style="color: var(--secondary); font-weight: 700; font-size: 1.2rem;">00:00</div>
+            </div>
+
+            <div id="progress-bar-container"
+                style="width: 100%; height: 8px; background: var(--glass); border-radius: 4px; margin-bottom: 2rem;">
+                <div id="progress-bar"
+                    style="width: 3.33%; height: 100%; background: linear-gradient(to right, var(--primary), var(--secondary)); border-radius: 4px; transition: width 0.3s ease;">
+                </div>
+            </div>
+
+            <h3 id="question-text" style="margin-bottom: 2rem; line-height: 1.4;">Question text goes here?</h3>
+
+            <div id="options-container" style="display: grid; gap: 1rem;">
+                <!-- Options will be injected here -->
+            </div>
+
+            <div style="margin-top: 2.5rem; display: flex; justify-content: flex-end;">
+                <button id="next-btn" class="btn-primary"
+                    style="display: none; width: auto; padding-left: 3rem; padding-right: 3rem;">Next Question</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 4: Results View -->
+    <div id="results-view" class="card" style="display: none; text-align: center;">
+        <h2 style="margin-bottom: 1rem;">Quiz Complete!</h2>
+        <div id="score-circle"
+            style="width: 150px; height: 150px; border-radius: 50%; border: 10px solid var(--primary); display: flex; align-items: center; justify-content: center; margin: 2rem auto; font-size: 2.5rem; font-weight: 700;">
+            <span id="final-score">0</span><span style="font-size: 1.2rem; color: var(--text-muted);">/30</span>
+        </div>
+        <h3 id="result-message" style="margin-bottom: 2rem;">Great job!</h3>
+        <div style="display: flex; gap: 1rem; justify-content: center;">
+            <a href="{% url 'quiz_start' %}" class="btn-primary" style="text-decoration: none;">Try Another</a>
+            <a href="{% url 'quiz_history' %}" class="btn-logout" style="text-decoration: none;">View History</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .loader {
+        border: 4px solid var(--glass);
+        border-top: 4px solid var(--primary);
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto;
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    .option-btn {
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        color: white;
+        padding: 1.2rem;
+        border-radius: 12px;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .option-btn:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: var(--primary);
+        transform: scale(1.02);
+    }
+
+    .option-btn.selected {
+        border-color: var(--primary);
+        background: rgba(99, 102, 241, 0.2);
+    }
+
+    .option-btn.correct {
+        border-color: #22c55e;
+        background: rgba(34, 197, 94, 0.2);
+    }
+
+    .option-btn.wrong {
+        border-color: #ef4444;
+        background: rgba(239, 68, 68, 0.2);
+    }
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/quiz.js"></script>
+{% endblock %}

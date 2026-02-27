@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero">
+    <h1>Learn Faster with AI</h1>
+    <p>Test your knowledge on any topic with our Gemini-powered MCQ generator. Instant feedback, detailed history, and
+        interactive learning.</p>
+    {% if not user.is_authenticated %}
+    <div class="cta-btns">
+        <a href="{% url 'register' %}" class="btn-primary" style="text-decoration: none;">Get Started Now</a>
+    </div>
+    {% else %}
+    <div class="cta-btns">
+        <a href="{% url 'quiz_start' %}" class="btn-primary" style="text-decoration: none;">Take a Quiz</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

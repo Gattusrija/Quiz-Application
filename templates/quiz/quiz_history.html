@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card" style="max-width: 900px; margin: 2rem auto;">
+    <h2 style="margin-bottom: 2rem;">Your Quiz History</h2>
+
+    {% if history %}
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+                <tr style="border-bottom: 1px solid var(--glass-border); color: var(--text-muted);">
+                    <th style="padding: 1rem;">Date</th>
+                    <th style="padding: 1rem;">Topic</th>
+                    <th style="padding: 1rem;">Score</th>
+                    <th style="padding: 1rem;">Accuracy</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in history %}
+                <tr style="border-bottom: 1px solid var(--glass-border); transition: background 0.3s;">
+                    <td style="padding: 1rem;">{{ item.created_at|date:"M d, Y H:i" }}</td>
+                    <td style="padding: 1rem; font-weight: 600;">{{ item.topic }}</td>
+                    <td style="padding: 1rem;">
+                        <span
+                            style="color: {% if item.score >= 20 %}#22c55e{% elif item.score >= 10 %}#eab308{% else %}#ef4444{% endif %};">
+                            {{ item.score }} / {{ item.total_questions }}
+                        </span>
+                    </td>
+                    <td style="padding: 1rem;">
+                        {% widthratio item.score item.total_questions 100 %}%
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div style="text-align: center; padding: 4rem 2rem;">
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">You haven't taken any quizzes yet.</p>
+        <a href="{% url 'quiz_start' %}" class="btn-primary" style="text-decoration: none;">Start Your First Quiz</a>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    tr:hover {
+        background: rgba(255, 255, 255, 0.03);
+    }
+</style>
+{% endblock %}
